@@ -1,0 +1,16 @@
+==== System Information ====
+Time: Thu Dec 10 15:50:15 CST 2026
+User: guoguo
+Host: LAPTOP-SIAV3QQ9
+==== Python ====
+Python 3.12.3
+==== Memory ====
+               total        used        free      shared  buff/cache   available
+Mem:           7.5Gi       496Mi       7.0Gi       4.2Mi       168Mi       7.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+==== Disk ====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.7G  953G   1% /
+==== GPU ====
+./check_env.sh: line 19: nviadia-smi: command not found
+==== Check Finished ====

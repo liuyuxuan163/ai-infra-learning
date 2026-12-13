@@ -1,0 +1,103 @@
+docker 常用命令
+命令	作用
+docker build 创建镜像
+docker stop	停止容器
+docker start	启动已有容器
+docker rm	删除容器
+docker rmi	删除镜像
+docker ps	查看正在运行的容器
+docker ps -a	查看所有容器
+docker images	查看本地镜像
+docker system df	查看 Docker 磁盘占用
+docker container prune	删除所有已停止的容器
+docker image prune -a	删除所有未被容器引用的镜像
+
+#排查命令
+docker ps -a
+docker logs 容器名称
+docker inspect 容器名称
+docker exec -it 容器名称 sh
+docker port 容器名称
+ss -tlnp
+curl -v http://127.0.0.1:8000/health
+
+今后需要记住的诊断命令
+命令	用途
+wsl -l -v	查看 WSL 发行版及运行状态
+wsl --shutdown	关闭 WSL 虚拟机
+docker desktop status	查看 Docker Desktop 状态
+docker version	验证客户端与服务端通信
+docker run --rm hello-world	验证容器运行能力
+docker ps	查看正在运行的容器
+curl -I URL	测试 HTTP 网络连接
+env \| grep -i proxy	检查代理环境变量
+ls -l /var/run/docker.sock	检查 Docker 通信接口
+findmnt	检查文件系统挂载
+
+三、复盘今天解决的三个工程故障
+故障	涉及知识	解决方法
+Docker 虚拟磁盘挂载失败	Windows ACL、WSL2、虚拟磁盘	修复权限并重启
+WSL Integration 异常	Unix Socket、共享挂载、代理进程	重建 WSL 集成
+WSL 网络访问异常	NAT、localhost、HTTP 代理	调整 WSL 网络与代理配置
+
+# 彻底重建 WSL 集成
+严格控制启动顺序。
+Step 1：关闭 Ubuntu 的 WSL Integration
+进入 Docker Desktop：
+Settings
+  └── Resources
+       └── WSL Integration
+
+暂时关闭以下两个选项：
+- Enable integration with my default WSL distro
+- Ubuntu-24.04
+点击 Apply & Restart，使修改生效。
+Step 2：彻底停止 Docker 和 WSL
+保存 Ubuntu 中正在进行的工作，退出所有 WSL 终端以及连接 WSL 的 VS Code 窗口。
+
+在管理员 PowerShell 中执行：
+docker desktop stop
+
+wsl --shutdown
+
+wsl -l -v
+
+正常情况下应该显示：
+  NAME              STATE           VERSION
+* Ubuntu-24.04      Stopped         2
+  docker-desktop    Stopped         2
+
+Step 3：先启动 Docker Desktop
+继续在 PowerShell 中执行：
+docker desktop start
+
+docker desktop status
+docker version
+
+确保 docker version 能同时显示 Client 和 Server。
+
+如果此时又出现之前的 E_ACCESSDENIED，则先停止后续操作，因为 Docker 引擎本身还没有正常启动。
+Step 4：重新启用 WSL Integration
+再次进入：
+Settings → Resources → WSL Integration
+
+开启 Ubuntu-24.04 对应的开关，点击 Apply & Restart。
+
+等 Docker Desktop 显示引擎正常运行后，在 PowerShell 中执行：
+wsl -d Ubuntu-24.04
+
+进入你的 AI Infra 项目目录：
+cd ~/ai-infra
+
+测试 Docker：
+docker version
+docker run --rm hello-world
+
+如果成功运行，
+
+Namespace      隔离对象
+PID           进程编号和进程视图
+Mount         文件挂载系统
+UTS           主机名等信息
+Network       网络接口、端口等网络资源
+

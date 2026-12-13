@@ -8,6 +8,11 @@ if [ ! -f "$PID_FILE" ]; then
 fi
 
 PID=$(cat "$PID_FILE")
+#校验PID
+if ! [[ "$PID" =~ ^[1-9][1-9]*$ ]]; then
+    echo "Invalid PID: $PID"
+    exit 1
+fi
 
 if ! kill -0 "$PID" 2>/dev/null; then
     echo "Process $PID does not exist. Removing stale PID file."
@@ -20,8 +25,12 @@ if ! ps -p "$PID" -o args= | grep -q "mock_server.py"; then
     exit 1
 fi
 
-kill "$PID"
-echo "Stop signal sent to PID $PID, waiting for exit..."
+if ! kill -TERM "$PID"; then
+    echo "Failed to send SIGTERM to PID $PID"
+    exit 1
+fi
+
+echo "Stop signal sent to PID $PID"
 
 for i in {1..10}; do
     if ! kill -0 "$PID" 2>/dev/null; then
@@ -33,3 +42,4 @@ for i in {1..10}; do
 done
 
 echo "Warning: The precess did not exit within the timeout."
+exit 1

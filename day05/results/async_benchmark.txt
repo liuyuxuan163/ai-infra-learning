@@ -1,0 +1,3 @@
+CPU timer without end sync: 0.0128 ms
+CPU timer with sync: 2.5375 ms
+CUDA Event: 2.6271 ms

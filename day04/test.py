@@ -31,16 +31,24 @@ import torch
 # print(torch.mm(a,b))
 # print(torch.bmm(a,b))
 
-import torch
+# import torch
 
-x = torch.tensor(2.0, requires_grad=True)
+# x = torch.tensor(2.0, requires_grad=True)
 
-y = x * x
-z = 3 * y + 1
+# y = x * x
+# z = 3 * y + 1
 
-z.backward()
+# z.backward()
 
-print("x:", x)
-print("y:", y)
-print("z:", z)
-print("gradient:", x.grad)
+# print("x:", x)
+# print("y:", y)
+# print("z:", z)
+# print("gradient:", x.grad)
+
+x = torch.arange(24, dtype=torch.float32)
+x = x.reshape(2, 3, 4)
+
+y = x[1, :, 1:3]
+print(x)
+print(y)
+print(y.shape)

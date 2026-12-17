@@ -1,0 +1,37 @@
+GPU: NVIDIA GeForce RTX 4090
+CPU threads: 1
+
+Matrix size: 128 x 128
+CPU: 0.0315 ms
+GPU: 0.0246 ms
+Speedup: 1.28x
+CPU: 133.32 GFLOPS
+GPU: 170.6 GFLOPS
+
+Matrix size: 512 x 512
+CPU: 2.0297 ms
+GPU: 0.0229 ms
+Speedup: 88.61x
+CPU: 132.25 GFLOPS
+GPU: 11719.5 GFLOPS
+
+Matrix size: 1024 x 1024
+CPU: 15.7154 ms
+GPU: 0.0566 ms
+Speedup: 277.47x
+CPU: 136.65 GFLOPS
+GPU: 37915.4 GFLOPS
+
+Matrix size: 2048 x 2048
+CPU: 128.0806 ms
+GPU: 0.3310 ms
+Speedup: 386.92x
+CPU: 134.13 GFLOPS
+GPU: 51898.6 GFLOPS
+
+Matrix size: 4096 x 4096
+CPU: 1027.1265 ms
+GPU: 2.5610 ms
+Speedup: 401.06x
+CPU: 133.81 GFLOPS
+GPU: 53665.3 GFLOPS

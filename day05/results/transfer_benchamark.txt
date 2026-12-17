@@ -1,0 +1,3 @@
+Transfer size MiB: 64.0
+Median ms: 7.016000337898731
+Bandwidth GB/s: 9.56511698517091

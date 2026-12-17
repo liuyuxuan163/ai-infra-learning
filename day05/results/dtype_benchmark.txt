@@ -1,0 +1,10 @@
+torch.float32: 2.5979 ms, 52.90 TFLOPS, 192.00 MiB
+torch.float16: 0.8740 ms, 157.25 TFLOPS, 96.00 MiB
+torch.bfloat16: 0.9482 ms, 144.94 TFLOPS, 96.00 MiB
+
+Dtype: torch.float16
+Mean absolute error: 0.006350065115839243
+Max absolute error: 0.048431396484375
+Dtype: torch.bfloat16
+Mean absolute error: 0.05069033056497574
+Max absolute error: 0.37810516357421875
